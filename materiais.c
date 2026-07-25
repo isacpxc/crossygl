@@ -4,10 +4,10 @@
 /*
     MATERIAL DA LATARIA
     Objetivo:
-    Simular uma superfÌcie met·lica brilhante.
-    CaracterÌsticas:
+    Simular uma superf√≠cie met√°lica brilhante.
+    Caracter√≠sticas:
     - Cor vermelha.
-    - Reflex„o especular alta.
+    - Reflex√£o especular alta.
     - Alto brilho (shininess).
 */
 
@@ -47,9 +47,9 @@ void materialCarroAzul(void){
     MATERIAL DO PNEU
     Objetivo:
     Simular borracha fosca.
-    CaracterÌsticas:
-    - Pouca reflex„o.
-    - Sem brilho especular perceptÌvel.
+    Caracter√≠sticas:
+    - Pouca reflex√£o.
+    - Sem brilho especular percept√≠vel.
 */
 
 void materialPneu(void){
@@ -69,11 +69,11 @@ void materialPneu(void){
 /*
     MATERIAL DO SAPO
     Objetivo:
-    Dar aparÍncia de pele verde com
+    Dar apar√™ncia de pele verde com
     um leve brilho.
-    CaracterÌsticas:
+    Caracter√≠sticas:
     - Verde predominante.
-    - Reflex„o especular moderada.
+    - Reflex√£o especular moderada.
 */
 void materialSapo(void){
     GLfloat difusa[] ={0.0f, 0.8f, 0.0f, 1.0f};
@@ -92,8 +92,8 @@ void materialSapo(void){
 /*
     MATERIAL DO ASFALTO
     Objetivo:
-    Simular uma superfÌcie escura e fosca.
-    CaracterÌsticas:
+    Simular uma superf√≠cie escura e fosca.
+    Caracter√≠sticas:
     - Cinza escuro.
     - Praticamente sem reflexo.
 */
@@ -115,28 +115,40 @@ void materialAsfalto(void){
 void materialTronco(void){
 
     GLfloat difusa[] = {0.45f, 0.25f, 0.10f, 1.0f};
+    GLfloat sem_brilho[] = {0.0f, 0.0f, 0.0f, 1.0f};
 
     glMaterialfv(GL_FRONT, GL_AMBIENT_AND_DIFFUSE, difusa);
+    glMaterialfv(GL_FRONT, GL_SPECULAR, sem_brilho);
+    glMaterialf(GL_FRONT, GL_SHININESS, 0.0f);
 
 }
 
 void materialFolhas(void){
 
     GLfloat difusa[] = {0.0f, 0.6f, 0.1f, 1.0f};
+    GLfloat sem_brilho[] = {0.0f, 0.0f, 0.0f, 1.0f};
 
     glMaterialfv(GL_FRONT, GL_AMBIENT_AND_DIFFUSE, difusa);
+    glMaterialfv(GL_FRONT, GL_SPECULAR, sem_brilho);
+    glMaterialf(GL_FRONT, GL_SHININESS, 0.0f);
 }
 
 void materialPreto(){
 
     GLfloat preto[] = {0.0f,0.0f,0.0f,1.0f};
+    GLfloat sem_brilho[] = {0.0f, 0.0f, 0.0f, 1.0f};
 
     glMaterialfv(GL_FRONT, GL_AMBIENT_AND_DIFFUSE, preto);
+    glMaterialfv(GL_FRONT, GL_SPECULAR, sem_brilho);
+    glMaterialf(GL_FRONT, GL_SHININESS, 0.0f);
 }
 
 void materialOlho(){
 
     GLfloat branco[] = {1.0f,1.0f,1.0f,1.0f};
+    GLfloat sem_brilho[] = {0.0f, 0.0f, 0.0f, 1.0f};
 
     glMaterialfv(GL_FRONT, GL_AMBIENT_AND_DIFFUSE, branco);
+    glMaterialfv(GL_FRONT, GL_SPECULAR, sem_brilho);
+    glMaterialf(GL_FRONT, GL_SHININESS, 0.0f);
 }
