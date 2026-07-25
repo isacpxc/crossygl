@@ -4,6 +4,8 @@
 // Importando os módulos construídos por vocês
 #include "camera.h"
 #include "iluminacao.h"
+#include "modelos.h"
+#include "materiais.h"
 
 void init(void) {
   glClearColor(0.5f, 0.8f, 1.0f, 1.0f);
@@ -20,9 +22,10 @@ void reshape(int w, int h) {
 
 void display(void) {
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
   glLoadIdentity();
 
-  // 1. Cmera
+  // 1. Camera
   posiciona_camera();
 
   // 2. Luz
@@ -31,10 +34,12 @@ void display(void) {
   // 3. Grid de chao provisório
   glDisable(GL_LIGHTING);
   glColor3f(0.3f, 0.3f, 0.3f);
+
   glBegin(GL_LINES);
   for (int i = -10; i <= 10; i++) {
     glVertex3f(-10.0f, 0.0f, (float)i);
     glVertex3f(10.0f, 0.0f, (float)i);
+
     glVertex3f((float)i, 0.0f, -10.0f);
     glVertex3f((float)i, 0.0f, 10.0f);
   }
@@ -43,7 +48,66 @@ void display(void) {
   // 4. Teste de volume
   glEnable(GL_LIGHTING);
   glColor3f(0.2f, 0.8f, 0.2f);
-  glutSolidTeapot(1.5);
+  //glutSolidTeapot(1.5);
+
+    //sapo
+    glPushMatrix();
+
+        glTranslatef(-3.0f, 0.5f, 0.0f);
+
+        desenha_sapo();
+
+    glPopMatrix();
+
+    //carro
+    glPushMatrix();
+
+        glTranslatef(3.0f, 0.5f, 0.0f);
+        materialCarroVermelho();
+        desenha_carro();
+
+    glPopMatrix();
+
+    //carro 2
+    glPushMatrix();
+
+        glTranslatef(0.0f, 0.5f, 4.0f);
+        materialCarroAzul();
+        desenha_carro();
+
+    glPopMatrix();
+
+    // Árvore superior esquerda
+    glPushMatrix();
+
+        glTranslatef(-6.0f, 0.0f, 2.5f);
+        desenha_arvore();
+
+    glPopMatrix();
+
+    //Árvore superior direita
+    glPushMatrix();
+
+        glTranslatef(5.0f, 0.0f, -3.0f);
+        desenha_arvore();
+
+    glPopMatrix();
+
+    //Árvore inferior esquerda
+    glPushMatrix();
+
+        glTranslatef(-5.0f, 0.0f, -5.0f);
+        desenha_arvore();
+
+    glPopMatrix();
+
+    //Árvore inferior direita
+    glPushMatrix();
+
+        glTranslatef(5.0f, 0.0f, 5.5f);
+        desenha_arvore();
+
+    glPopMatrix();
 
   glutSwapBuffers();
 }
