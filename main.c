@@ -8,6 +8,7 @@
 #include "materiais.h"
 #include "texture_loader.h"
 #include "fisica.h"
+#include "sombra.h" // Modulo da Fase 3
 
 GLuint tex_asfalto;
 
@@ -69,21 +70,15 @@ void desenha_chao() {
     glDisable(GL_TEXTURE_2D);
 }
 
-void display(void) {
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-    glLoadIdentity();
-
-    posiciona_camera();
-    aplica_luz();
-    glEnable(GL_LIGHTING);
-    desenha_chao();
-
-    // 3. Desenha Galinha
+// Funcao que isola o desenho dos modelos p/ podermos chama-la 2 vezes (sombra e real)
+void desenha_elementos(void) {
+    // 1. Desenha Galinha
     glPushMatrix();
         glTranslatef(sapo_x, 0.5f, sapo_z);
         desenha_galinha();
     glPopMatrix();
 
+    // 2. Desenha Carros
     for (int i = 0; i < NUM_CARROS; i++) {
         glPushMatrix();
             glTranslatef(carros[i].x, 0.5f, carros[i].z);
@@ -97,10 +92,53 @@ void display(void) {
         glPopMatrix();
     }
 
+    // 3. Desenha Arvores
     glPushMatrix(); glTranslatef(-6.0f, 0.0f, 2.5f); desenha_arvore(); glPopMatrix();
     glPushMatrix(); glTranslatef(5.0f, 0.0f, -3.0f); desenha_arvore(); glPopMatrix();
     glPushMatrix(); glTranslatef(-5.0f, 0.0f, -5.0f); desenha_arvore(); glPopMatrix();
     glPushMatrix(); glTranslatef(5.0f, 0.0f, 5.5f); desenha_arvore(); glPopMatrix();
+}
+
+
+void display(void) {
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    glLoadIdentity();
+
+    posiciona_camera();
+    aplica_luz();
+    
+    // Desenha o asfalto primeiro
+    glEnable(GL_LIGHTING);
+    desenha_chao();
+
+    // ==========================================
+    // PASSADA 1: SOMBRAS PLANAS (FASE 3)
+    // ==========================================
+    glDisable(GL_LIGHTING); // Sombras sao escuras, nao reagem a luz
+    glDisable(GL_DEPTH_TEST); // Evita Z-fighting cortando o asfalto
+    
+    float plano_chao[4] = {0.0f, 1.0f, 0.0f, -0.01f}; // Plano no chao (Y~=0)
+    float matriz_sombra[16];
+    
+    // A matriz e gerada a partir da equacao e da pos_luz que esta no iluminacao.h
+    cria_matriz_sombra(plano_chao, pos_luz, matriz_sombra);
+
+    glPushMatrix();
+        glMultMatrixf(matriz_sombra); // Achata tudo proximo plano
+        glColor3f(0.1f, 0.1f, 0.1f);  // Pinta tudo de preto/cinza
+        
+        // Chamada 1
+        desenha_elementos();
+    glPopMatrix();
+
+    // ==========================================
+    // PASSADA 2: OBJETOS REAIS
+    // ==========================================
+    glEnable(GL_DEPTH_TEST);
+    glEnable(GL_LIGHTING);
+    
+    // Chamada 2
+    desenha_elementos();
 
     glutSwapBuffers();
 }
@@ -110,7 +148,7 @@ int main(int argc, char **argv) {
     glutInitDisplayMode(GLUT_RGB | GLUT_DOUBLE | GLUT_DEPTH);
     glutInitWindowSize(800, 600);
     glutInitWindowPosition(100, 100);
-    glutCreateWindow("CrossyGL - Fisica Modularizada");
+    glutCreateWindow("CrossyGL - Sombras Planas (Fase 3)");
 
     init();
 
