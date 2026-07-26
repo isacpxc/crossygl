@@ -59,7 +59,7 @@ void init_fisica(void) {
     }
 }
 
-void atualiza_fisica(void) {
+int atualiza_fisica(void) {
     for (int i = 0; i < MAX_FAIXAS; i++) {
         if (faixas[i].ativa && faixas[i].tipo == 1) {
             faixas[i].carro_x += faixas[i].carro_vel;
@@ -72,8 +72,7 @@ void atualiza_fisica(void) {
         if (faixas[i].ativa && faixas[i].tipo == 1) {
             if (sapo_z <= faixas[i].z_centro + 1.0f && sapo_z >= faixas[i].z_centro - 1.0f) {
                 if (colisao_aabb(sapo_x, sapo_z, 0.8f, 0.8f, faixas[i].carro_x, faixas[i].z_centro, 2.0f, 1.0f)) {
-                    init_fisica();
-                    return;
+                    return 1; // Galinha Morreu!
                 }
             }
         }
@@ -88,6 +87,8 @@ void atualiza_fisica(void) {
         gera_faixa(slot, z_nova, 0);
         num_faixas_geradas++;
     }
+    
+    return 0; // Tudo Certo
 }
 
 void move_sapo(int key) {

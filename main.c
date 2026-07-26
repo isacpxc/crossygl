@@ -16,6 +16,8 @@ GLuint tex_grama;
 int janela_w = 800;
 int janela_h = 600;
 
+int estado_jogo = 0; // 0=Menu, 1=Jogando, 2=GameOver
+
 void init(void) {
     glClearColor(0.5f, 0.8f, 1.0f, 1.0f);
     glEnable(GL_DEPTH_TEST);
@@ -53,13 +55,27 @@ void init(void) {
     }
 }
 
+void teclado_normal(unsigned char key, int x, int y) {
+    if (key == 13) { // Tecla ENTER
+        if (estado_jogo == 0 || estado_jogo == 2) {
+            init_fisica(); // Reseta posições
+            estado_jogo = 1; // Vai para Jogando
+        }
+    }
+}
+
 void teclado_especial(int key, int x, int y) {
+    if (estado_jogo != 1) return; // Só mexe a galinha se tiver jogando
     move_sapo(key);
     glutPostRedisplay();
 }
 
 void atualiza(int value) {
-    atualiza_fisica();
+    if (estado_jogo == 1) {
+        if (atualiza_fisica() == 1) { // Retornou 1 = Bateu!
+            estado_jogo = 2; // Tela de Morte
+        }
+    }
     glutPostRedisplay();
     glutTimerFunc(16, atualiza, 0);
 }
@@ -216,10 +232,20 @@ void display(void) {
     // Chamada 2
     desenha_elementos();
 
-    // HUD (Pontuacao)
+    // HUD e Menus 2D
     char hud[50];
-    sprintf(hud, "Passos: %d", pontuacao);
-    desenha_texto(hud, 20, janela_h - 30);
+    if (estado_jogo == 0) { // TELA INICIAL
+        desenha_texto("CROSSYGL", janela_w/2 - 50, janela_h/2 + 20);
+        desenha_texto("Pressione ENTER para jogar", janela_w/2 - 120, janela_h/2 - 20);
+    } else if (estado_jogo == 1) { // JOGANDO
+        sprintf(hud, "Passos: %d", pontuacao);
+        desenha_texto(hud, 20, janela_h - 30);
+    } else if (estado_jogo == 2) { // GAME OVER
+        desenha_texto("GAME OVER!", janela_w/2 - 55, janela_h/2 + 30);
+        sprintf(hud, "Voce deu %d passos", pontuacao);
+        desenha_texto(hud, janela_w/2 - 80, janela_h/2);
+        desenha_texto("Pressione ENTER para tentar novamente", janela_w/2 - 170, janela_h/2 - 30);
+    }
 
     glutSwapBuffers();
 }
@@ -236,6 +262,7 @@ int main(int argc, char **argv) {
     glutDisplayFunc(display);
     glutReshapeFunc(reshape);
     
+    glutKeyboardFunc(teclado_normal);
     glutSpecialFunc(teclado_especial);
     glutTimerFunc(16, atualiza, 0);
 

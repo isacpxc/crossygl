@@ -24,7 +24,7 @@ extern int pontuacao;
 extern Faixa faixas[MAX_FAIXAS];
 
 void init_fisica(void);
-void atualiza_fisica(void);
+int atualiza_fisica(void);
 void move_sapo(int key);
 
 #endif
