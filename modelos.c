@@ -15,83 +15,65 @@ static void desenhaRoda(void){
 }
 
     /*===============
-        SAPO
+        GALINHA QUADRICULADA
     ===============*/
-void desenha_sapo(void){
-
-    /* sapo desenhado na origem*/
-    materialSapo();
-    //corpo
+void desenha_galinha(void){
+    // Corpo
+    materialGalinha();
     glPushMatrix();
-
-        glScalef(1.1f,0.8f,1.3f);
-        //glutSolidCube(1.0f);
-        glutSolidSphere(0.6f, 30, 30);
-
+        glScalef(0.6f, 0.6f, 0.7f);
+        glutSolidCube(1.0f);
     glPopMatrix();
 
-    //cabeça
+    // Cabeca
     glPushMatrix();
-
-        glTranslatef(0.0f,0.40f,0.40f);
-        glScalef(0.7f,0.5f,0.7f);
-        //glutSolidCube(1.0f);
-        glutSolidSphere(0.5f,30,30);
-
+        glTranslatef(0.0f, 0.5f, 0.3f);
+        glScalef(0.3f, 0.4f, 0.3f);
+        glutSolidCube(1.0f);
     glPopMatrix();
 
-    //olho esquerdo
+    // Bico
+    materialBico();
     glPushMatrix();
-
-        materialOlho();
-        glTranslatef(-0.20f,0.60f,0.60f);
-        glutSolidSphere(0.14f,20,20);
-
+        glTranslatef(0.0f, 0.5f, 0.5f);
+        glScalef(0.15f, 0.1f, 0.2f);
+        glutSolidCube(1.0f);
     glPopMatrix();
 
-    //olho direito
+    // Crista
+    materialCrista();
     glPushMatrix();
-
-        materialOlho();
-        glTranslatef(0.20f,0.60f,0.60f);
-        glutSolidSphere(0.14f,20,20);
-
+        glTranslatef(0.0f, 0.75f, 0.3f);
+        glScalef(0.1f, 0.2f, 0.2f);
+        glutSolidCube(1.0f);
     glPopMatrix();
 
-    //pupila esquerda
+    // Olhos
+    materialPreto();
     glPushMatrix();
-
-        materialPreto();
-        glTranslatef(-0.25f,0.65f,0.70f);
-        glutSolidSphere(0.06f,15,15);
-
+        glTranslatef(-0.16f, 0.55f, 0.35f);
+        glScalef(0.05f, 0.05f, 0.05f);
+        glutSolidCube(1.0f);
     glPopMatrix();
-
-    // pupila direita
+    
     glPushMatrix();
-
-        materialPreto();
-        glTranslatef(0.25f,0.65f,0.70f);
-        glutSolidSphere(0.06f,15,15);
-
+        glTranslatef(0.16f, 0.55f, 0.35f);
+        glScalef(0.05f, 0.05f, 0.05f);
+        glutSolidCube(1.0f);
     glPopMatrix();
-
-
-    //pernas traseiras
+    
+    // Asas
+    materialGalinha();
     glPushMatrix();
-
-        glTranslatef(-0.7f,-0.2f,0);
-        glScalef(0.8f,0.3f,0.5f);
-        glutSolidSphere(0.5f,20,20);
-
+        glTranslatef(-0.35f, 0.1f, 0.0f);
+        glScalef(0.1f, 0.3f, 0.4f);
+        glutSolidCube(1.0f);
     glPopMatrix();
 
     glPushMatrix();
-
-        glTranslatef(0.5f,-0.3f,0);
-        glScalef(0.5f,0.3f,0.7f);
-        glutSolidSphere(0.4f,20,20);
-
+        glTranslatef(0.35f, 0.1f, 0.0f);
+        glScalef(0.1f, 0.3f, 0.4f);
+        glutSolidCube(1.0f);
     glPopMatrix();
 }
 
@@ -100,11 +82,7 @@ void desenha_sapo(void){
         CARRO
    ===================*/
 void desenha_carro(void){
-    /*
-        O carro também nasce na origem.
-        O centro do chassi fica em (0,0,0). */
-
-    //chassi
+    // chassi
     glPushMatrix();
 
         glScalef(2.0f,0.5f,1.0f);
@@ -113,7 +91,6 @@ void desenha_carro(void){
     glPopMatrix();
 
     //cabine
-
     glPushMatrix();
 
         glTranslatef(0.0f,0.45f,0.0f);
@@ -164,7 +141,7 @@ void desenha_carro(void){
 }
 
 /* ===================
-        ÁRVORE
+        ARVORE
    ===================*/
 void desenha_arvore(void){
 
