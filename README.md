@@ -1,30 +1,45 @@
-# 🐸🚗 CrossyGL
+# 🐔🚗 CrossyGL
 
 ## Sobre o Projeto
-**CrossyGL** é um jogo 3D interativo desenvolvido inteiramente em **C puro e OpenGL (Pipeline Fixa)**. Inspirado em mecânicas clássicas de fliperama (como Frogger e Crossy Road), o nosso maior objetivo com este repositório é construir uma engine gráfica do zero e aplicar conceitos matemáticos e computacionais complexos na prática.
-
-Temos um prazo de **7 dias** para idealizar, planejar, codificar e integrar todas as peças deste quebra-cabeça visual!
-
-## Nosso Grande Objetivo
-Mais do que apenas entregar um jogo funcional, o nosso foco principal como equipe é:
-- **Entender os Fundamentos:** Não usar engines prontas (como Unity ou Unreal). Queremos entender como a matemática das matrizes, projeções 3D, câmeras e iluminação funcionam por baixo dos panos.
-- **Trabalho em Equipe e Versionamento:** Utilizar um fluxo de trabalho profissional (Git Flow) com divisões de tarefas claras, garantindo que membros diferentes desenvolvam funcionalidades em paralelo sem sobrepor o trabalho um do outro.
-- **Arquitetura Modular:** Construir um código limpo em C. Módulos que cuidam da física não devem se misturar com os módulos que cuidam da textura ou da iluminação.
-- **Garantir a Pontuação Máxima:** Atender a todos os requisitos do nosso desafio acadêmico e conquistar os pontos extras através de polimento e funcionalidades avançadas (como carregamento de modelos reais e texturização).
+**CrossyGL** é um jogo 3D no estilo *Endless Runner* desenvolvido inteiramente em **C puro e OpenGL (Pipeline Fixa)**. Inspirado em mecânicas clássicas de fliperama como Crossy Road, o nosso maior objetivo com este repositório foi construir uma mini-engine gráfica do zero, aplicando conceitos matemáticos e computacionais complexos na prática, em apenas **7 dias**.
 
 ## Dinâmica do Jogo
-A premissa do universo que estamos criando é simples e viciante:
-- O mundo é desenhado a partir do eixo zero (chão).
-- **O Jogador (Sapo):** Inicia a jornada no eixo e precisa avançar bravamente pelo cenário.
-- **Os Obstáculos (Carros):** Trafegam freneticamente cruzando o caminho do jogador.
-- **O Desafio:** Calcular colisões de forma precisa (AABB) para decidir se o sapo conseguiu atravessar com sucesso ou não!
+A premissa do universo que criamos é simples, infinita e viciante:
+- **A Protagonista (Galinha):** Inicia a jornada num mundo gerado proceduralmente e precisa avançar bravamente pelas faixas cruzando o cenário (Controlada pelas Setinhas do Teclado).
+- **Os Obstáculos (Carros):** Trafegam freneticamente pelas vias de asfalto.
+- **O Desafio:** Desviar do trânsito. A detecção de colisão tridimensional (AABB) avalia os acidentes. Pressione `ENTER` para começar ou reiniciar ao morrer!
 
-## O que estamos construindo na base
-Para que a magia 3D aconteça, este repositório abriga o desenvolvimento de sistemas essenciais, tais como:
-1. **Motor de Renderização Base:** Gerenciamento da janela e loop principal.
-2. **Câmera Dinâmica:** Câmera isométrica capaz de dar a sensação correta de perspectiva e profundidade.
-3. **Iluminação e Materiais (Phong):** Cálculos de luz difusa, especular e propriedades de materiais que dão vida a superfícies reflexivas (como a lataria dos carros) e opacas (como o asfalto).
-4. **Carregadores Customizados:** Leitura e interpretação de arquivos `.obj` para os modelos 3D, bem como texturização avançada importando imagens reais para dentro do OpenGL.
-5. **Física e Sombra:** Sombras projetadas de forma matemática no chão e detecção de colisão tridimensional.
+## ⚙️ O que construímos do zero
+Para que a magia 3D aconteça, programamos sistemas gráficos essenciais:
+1. **Geração Procedural (Endless Runner):** O mundo é construído e reciclado infinitamente à medida que o jogador avança.
+2. **Câmera Dinâmica (Follow-cam):** Câmera isométrica suave que acompanha a profundidade da personagem.
+3. **Iluminação e Materiais (Phong):** Cálculos de luz difusa, especular e ambiente dando volume aos modelos, com materiais para a pintura reflexiva dos carros e chão opaco.
+4. **Carregadores Customizados:** Parsing nativo de modelos `.obj` 3D (para a galinha, árvore e carro) e importação de texturas `.jpg` via `stb_image`.
+5. **Máquina de Estados e Áudio Nativo:** HUDs 2D mesclados sobre gráficos 3D (Menu/Game Over) e trilha sonora simultânea utilizando a WinMM do Windows.
 
-Este repositório é o nosso canteiro de obras. Cada branch, cada commit e cada arquivo reflete o aprendizado da equipe transformando pura matemática em diversão!
+---
+
+## 🛠️ Requisitos e Como Compilar
+
+Para que outras pessoas possam compilar e rodar o código-fonte, é necessário um ambiente de desenvolvimento **C** para Windows configurado com **OpenGL** e **FreeGLUT**.
+
+### Pré-requisitos (Windows)
+1. **MinGW-w64 (com GCC):** O compilador C/C++.
+2. **FreeGLUT:** As bibliotecas (`libfreeglut.a`) e cabeçalhos (`gl/glut.h`) devem estar devidamente instalados no seu MinGW. O arquivo `freeglut.dll` precisa estar na mesma pasta do executável.
+3. **Assets:** As pastas/arquivos de textura (`.jpg`), áudio (`.wav`, `.mp3`) e modelos (`.obj`) que acompanham este repositório precisam estar no mesmo diretório de execução.
+
+### Compilando via Terminal
+Nós deixamos um facilitador pronto! Basta dar um duplo-clique no script **`compilar.bat`** (localizado na pasta raiz) para compilar automaticamente o projeto e gerar o `teste.exe`. 
+
+Caso prefira compilar manualmente, abra o terminal na pasta do projeto e rode:
+
+```bash
+gcc main.c camera.c iluminacao.c materiais.c modelos.c obj_loader.c texture_loader.c fisica.c sombra.c -o teste.exe -lopengl32 -lglu32 -lfreeglut -lm -lwinmm
+```
+*(Nota: A tag `-lwinmm` é vitalícia para habilitar a execução da trilha sonora nativa do Windows).*
+
+### Como Jogar
+1. Após compilar, execute o arquivo gerado: `teste.exe`
+2. Pressione **ENTER** na tela de título para iniciar.
+3. Use as **Setas do Teclado (⬆️⬇️⬅️➡️)** para mover a galinha.
+4. Sobreviva o máximo que puder, marcando a maior quantidade de Passos! Se for atropelado, pressione **ENTER** novamente para tentar bater seu próprio recorde.
