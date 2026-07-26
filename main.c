@@ -1,129 +1,125 @@
 #include <GL/glut.h>
 #include <stdlib.h>
+#include <stdio.h>
 
-// Importando os módulos construídos por vocês
 #include "camera.h"
 #include "iluminacao.h"
 #include "modelos.h"
 #include "materiais.h"
+#include "texture_loader.h"
+#include "fisica.h"
+
+GLuint tex_asfalto;
 
 void init(void) {
-  glClearColor(0.5f, 0.8f, 1.0f, 1.0f);
-  glEnable(GL_DEPTH_TEST);
+    glClearColor(0.5f, 0.8f, 1.0f, 1.0f);
+    glEnable(GL_DEPTH_TEST);
 
-  // Inicia a iluminao construda no mdulo iluminacao.c
-  init_iluminacao();
+    init_iluminacao();
+    init_fisica();
+
+    int w, h, c;
+    unsigned char *img = carrega_textura("asfalto.jpg", &w, &h, &c);
+    if(img) {
+        glGenTextures(1, &tex_asfalto);
+        glBindTexture(GL_TEXTURE_2D, tex_asfalto);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, w, h, 0, c == 4 ? GL_RGBA : GL_RGB, GL_UNSIGNED_BYTE, img);
+        libera_textura(img);
+    } else {
+        printf("Aviso: Nao foi possivel carregar asfalto.jpg\n");
+    }
+}
+
+void teclado_especial(int key, int x, int y) {
+    move_sapo(key);
+    glutPostRedisplay();
+}
+
+void atualiza(int value) {
+    atualiza_fisica();
+    glutPostRedisplay();
+    glutTimerFunc(16, atualiza, 0);
 }
 
 void reshape(int w, int h) {
-  // Usa a regra matemtica criada no mdulo camera.c
-  configura_projecao(w, h);
+    configura_projecao(w, h);
+}
+
+void desenha_chao() {
+    glEnable(GL_TEXTURE_2D);
+    glBindTexture(GL_TEXTURE_2D, tex_asfalto);
+    
+    GLfloat branco[] = {1.0f, 1.0f, 1.0f, 1.0f};
+    GLfloat sem_brilho[] = {0.0f, 0.0f, 0.0f, 1.0f};
+    glMaterialfv(GL_FRONT, GL_AMBIENT_AND_DIFFUSE, branco);
+    glMaterialfv(GL_FRONT, GL_SPECULAR, sem_brilho);
+    glMaterialf(GL_FRONT, GL_SHININESS, 0.0f);
+
+    glBegin(GL_QUADS);
+        glTexCoord2f(0.0f, 0.0f); glVertex3f(-15.0f, 0.0f, -15.0f);
+        glTexCoord2f(0.0f, 5.0f); glVertex3f(-15.0f, 0.0f,  15.0f);
+        glTexCoord2f(5.0f, 5.0f); glVertex3f( 15.0f, 0.0f,  15.0f);
+        glTexCoord2f(5.0f, 0.0f); glVertex3f( 15.0f, 0.0f, -15.0f);
+    glEnd();
+    
+    glDisable(GL_TEXTURE_2D);
 }
 
 void display(void) {
-  glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    glLoadIdentity();
 
-  glLoadIdentity();
+    posiciona_camera();
+    aplica_luz();
+    glEnable(GL_LIGHTING);
+    desenha_chao();
 
-  // 1. Camera
-  posiciona_camera();
-
-  // 2. Luz
-  aplica_luz();
-
-  // 3. Grid de chao provisório
-  glDisable(GL_LIGHTING);
-  glColor3f(0.3f, 0.3f, 0.3f);
-
-  glBegin(GL_LINES);
-  for (int i = -10; i <= 10; i++) {
-    glVertex3f(-10.0f, 0.0f, (float)i);
-    glVertex3f(10.0f, 0.0f, (float)i);
-
-    glVertex3f((float)i, 0.0f, -10.0f);
-    glVertex3f((float)i, 0.0f, 10.0f);
-  }
-  glEnd();
-
-  // 4. Teste de volume
-  glEnable(GL_LIGHTING);
-  glColor3f(0.2f, 0.8f, 0.2f);
-  //glutSolidTeapot(1.5);
-
-    //sapo
+    // 3. Desenha Galinha
     glPushMatrix();
-
-        glTranslatef(-3.0f, 0.5f, 0.0f);
-
-        desenha_sapo();
-
+        glTranslatef(sapo_x, 0.5f, sapo_z);
+        desenha_galinha();
     glPopMatrix();
 
-    //carro
-    glPushMatrix();
+    for (int i = 0; i < NUM_CARROS; i++) {
+        glPushMatrix();
+            glTranslatef(carros[i].x, 0.5f, carros[i].z);
+            if(carros[i].vel < 0) {
+                glRotatef(180.0f, 0.0f, 1.0f, 0.0f);
+            }
+            if (carros[i].tipo_cor == 0) materialCarroVermelho();
+            else materialCarroAzul();
+            
+            desenha_carro();
+        glPopMatrix();
+    }
 
-        glTranslatef(3.0f, 0.5f, 0.0f);
-        materialCarroVermelho();
-        desenha_carro();
+    glPushMatrix(); glTranslatef(-6.0f, 0.0f, 2.5f); desenha_arvore(); glPopMatrix();
+    glPushMatrix(); glTranslatef(5.0f, 0.0f, -3.0f); desenha_arvore(); glPopMatrix();
+    glPushMatrix(); glTranslatef(-5.0f, 0.0f, -5.0f); desenha_arvore(); glPopMatrix();
+    glPushMatrix(); glTranslatef(5.0f, 0.0f, 5.5f); desenha_arvore(); glPopMatrix();
 
-    glPopMatrix();
-
-    //carro 2
-    glPushMatrix();
-
-        glTranslatef(0.0f, 0.5f, 4.0f);
-        materialCarroAzul();
-        desenha_carro();
-
-    glPopMatrix();
-
-    // Árvore superior esquerda
-    glPushMatrix();
-
-        glTranslatef(-6.0f, 0.0f, 2.5f);
-        desenha_arvore();
-
-    glPopMatrix();
-
-    //Árvore superior direita
-    glPushMatrix();
-
-        glTranslatef(5.0f, 0.0f, -3.0f);
-        desenha_arvore();
-
-    glPopMatrix();
-
-    //Árvore inferior esquerda
-    glPushMatrix();
-
-        glTranslatef(-5.0f, 0.0f, -5.0f);
-        desenha_arvore();
-
-    glPopMatrix();
-
-    //Árvore inferior direita
-    glPushMatrix();
-
-        glTranslatef(5.0f, 0.0f, 5.5f);
-        desenha_arvore();
-
-    glPopMatrix();
-
-  glutSwapBuffers();
+    glutSwapBuffers();
 }
 
 int main(int argc, char **argv) {
-  glutInit(&argc, argv);
-  glutInitDisplayMode(GLUT_RGB | GLUT_DOUBLE | GLUT_DEPTH);
-  glutInitWindowSize(800, 600);
-  glutInitWindowPosition(100, 100);
-  glutCreateWindow("CrossyGL - Estrutura Modular");
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_RGB | GLUT_DOUBLE | GLUT_DEPTH);
+    glutInitWindowSize(800, 600);
+    glutInitWindowPosition(100, 100);
+    glutCreateWindow("CrossyGL - Fisica Modularizada");
 
-  init();
+    init();
 
-  glutDisplayFunc(display);
-  glutReshapeFunc(reshape);
+    glutDisplayFunc(display);
+    glutReshapeFunc(reshape);
+    
+    glutSpecialFunc(teclado_especial);
+    glutTimerFunc(16, atualiza, 0);
 
-  glutMainLoop();
-  return 0;
+    glutMainLoop();
+    return 0;
 }

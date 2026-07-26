@@ -67,26 +67,42 @@ void materialPneu(void){
 }
 
 /*
-    MATERIAL DO SAPO
+    MATERIAIS DA GALINHA
     Objetivo:
-    Dar aparência de pele verde com
-    um leve brilho.
-    Características:
-    - Verde predominante.
-    - Reflexão especular moderada.
+    Dar aparência branca fosca para o corpo,
+    laranja para o bico e vermelho para a crista.
 */
-void materialSapo(void){
-    GLfloat difusa[] ={0.0f, 0.8f, 0.0f, 1.0f};
-
-    GLfloat especular[] ={0.2f, 0.2f, 0.2f, 1.0f};
-
-    GLfloat ambiente[] ={0.0f, 0.3f, 0.0f, 1.0f};
+void materialGalinha(void){
+    GLfloat difusa[] ={1.0f, 1.0f, 1.0f, 1.0f};
+    GLfloat especular[] ={0.0f, 0.0f, 0.0f, 1.0f};
+    GLfloat ambiente[] ={0.3f, 0.3f, 0.3f, 1.0f};
 
     glMaterialfv(GL_FRONT, GL_AMBIENT, ambiente);
     glMaterialfv(GL_FRONT, GL_DIFFUSE, difusa);
     glMaterialfv(GL_FRONT, GL_SPECULAR, especular);
+    glMaterialf(GL_FRONT, GL_SHININESS, 0.0f);
+}
 
-    glMaterialf(GL_FRONT, GL_SHININESS, 20.0f);
+void materialBico(void){
+    GLfloat difusa[] ={1.0f, 0.5f, 0.0f, 1.0f};
+    GLfloat especular[] ={0.0f, 0.0f, 0.0f, 1.0f};
+    GLfloat ambiente[] ={0.3f, 0.15f, 0.0f, 1.0f};
+
+    glMaterialfv(GL_FRONT, GL_AMBIENT, ambiente);
+    glMaterialfv(GL_FRONT, GL_DIFFUSE, difusa);
+    glMaterialfv(GL_FRONT, GL_SPECULAR, especular);
+    glMaterialf(GL_FRONT, GL_SHININESS, 0.0f);
+}
+
+void materialCrista(void){
+    GLfloat difusa[] ={1.0f, 0.0f, 0.0f, 1.0f};
+    GLfloat especular[] ={0.0f, 0.0f, 0.0f, 1.0f};
+    GLfloat ambiente[] ={0.3f, 0.0f, 0.0f, 1.0f};
+
+    glMaterialfv(GL_FRONT, GL_AMBIENT, ambiente);
+    glMaterialfv(GL_FRONT, GL_DIFFUSE, difusa);
+    glMaterialfv(GL_FRONT, GL_SPECULAR, especular);
+    glMaterialf(GL_FRONT, GL_SHININESS, 0.0f);
 }
 
 /*
