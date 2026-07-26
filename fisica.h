@@ -20,6 +20,7 @@ typedef struct {
 
 extern float sapo_x;
 extern float sapo_z;
+extern int pontuacao;
 extern Faixa faixas[MAX_FAIXAS];
 
 void init_fisica(void);

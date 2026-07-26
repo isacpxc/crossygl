@@ -5,6 +5,8 @@
 
 float sapo_x;
 float sapo_z;
+int pontuacao = 0;
+float max_z_alcancado = 10.0f;
 
 Faixa faixas[MAX_FAIXAS];
 int num_faixas_geradas = 0;
@@ -47,6 +49,8 @@ void init_fisica(void) {
     sapo_x = 0.0f;
     sapo_z = start_z;
     num_faixas_geradas = 0;
+    pontuacao = 0;
+    max_z_alcancado = start_z;
     
     for (int i = 0; i < MAX_FAIXAS; i++) {
         float z_pos = start_z - (i * FAIXA_LARGURA);
@@ -111,6 +115,11 @@ void move_sapo(int key) {
     if (!bateu_arvore) {
         sapo_x = futuro_x;
         sapo_z = futuro_z;
+        
+        if (sapo_z < max_z_alcancado) {
+            max_z_alcancado = sapo_z;
+            pontuacao = (int)((start_z - max_z_alcancado) / FAIXA_LARGURA);
+        }
     }
     
     if (sapo_x < -10.0f) sapo_x = -10.0f;

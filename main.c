@@ -13,6 +13,9 @@
 GLuint tex_asfalto;
 GLuint tex_grama;
 
+int janela_w = 800;
+int janela_h = 600;
+
 void init(void) {
     glClearColor(0.5f, 0.8f, 1.0f, 1.0f);
     glEnable(GL_DEPTH_TEST);
@@ -62,7 +65,35 @@ void atualiza(int value) {
 }
 
 void reshape(int w, int h) {
+    janela_w = w;
+    janela_h = h;
     configura_projecao(w, h);
+}
+
+void desenha_texto(const char *string, int x, int y) {
+    glDisable(GL_LIGHTING);
+    glDisable(GL_TEXTURE_2D);
+    glDisable(GL_DEPTH_TEST);
+    
+    glMatrixMode(GL_PROJECTION);
+    glPushMatrix();
+    glLoadIdentity();
+    gluOrtho2D(0, janela_w, 0, janela_h);
+    
+    glMatrixMode(GL_MODELVIEW);
+    glPushMatrix();
+    glLoadIdentity();
+    
+    glColor3f(1.0f, 1.0f, 0.0f); // Amarelo
+    glRasterPos2i(x, y);
+    while(*string)
+        glutBitmapCharacter(GLUT_BITMAP_HELVETICA_18, *string++);
+        
+    glPopMatrix();
+    
+    glMatrixMode(GL_PROJECTION);
+    glPopMatrix();
+    glMatrixMode(GL_MODELVIEW);
 }
 
 void desenha_chao() {
@@ -184,6 +215,11 @@ void display(void) {
     
     // Chamada 2
     desenha_elementos();
+
+    // HUD (Pontuacao)
+    char hud[50];
+    sprintf(hud, "Passos: %d", pontuacao);
+    desenha_texto(hud, 20, janela_h - 30);
 
     glutSwapBuffers();
 }
