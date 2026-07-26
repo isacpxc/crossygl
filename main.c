@@ -1,6 +1,8 @@
 #include <GL/glut.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <windows.h>
+#include <mmsystem.h>
 
 #include "camera.h"
 #include "iluminacao.h"
@@ -24,6 +26,15 @@ void init(void) {
 
     init_iluminacao();
     init_fisica();
+
+    // Toca musica de fundo em loop contínuo (Volume mais baixo)
+    mciSendString("open \"musica.mp3\" type mpegvideo alias bgm", NULL, 0, NULL);
+    mciSendString("setaudio bgm volume to 150", NULL, 0, NULL); // Abaixa volume do BGM (Max 1000)
+    mciSendString("play bgm repeat", NULL, 0, NULL);
+
+    // Carrega Efeitos Sonoros para ficarem na RAM
+    mciSendString("open \"pulo.wav\" type waveaudio alias pulo", NULL, 0, NULL);
+    mciSendString("open \"morte.wav\" type waveaudio alias morte", NULL, 0, NULL);
 
     int w, h, c;
     unsigned char *img = carrega_textura("asfalto.jpg", &w, &h, &c);

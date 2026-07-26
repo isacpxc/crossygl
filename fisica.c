@@ -2,6 +2,8 @@
 #include <GL/glut.h>
 #include <stdlib.h>
 #include <time.h>
+#include <windows.h>
+#include <mmsystem.h>
 
 float sapo_x;
 float sapo_z;
@@ -72,6 +74,7 @@ int atualiza_fisica(void) {
         if (faixas[i].ativa && faixas[i].tipo == 1) {
             if (sapo_z <= faixas[i].z_centro + 1.0f && sapo_z >= faixas[i].z_centro - 1.0f) {
                 if (colisao_aabb(sapo_x, sapo_z, 0.8f, 0.8f, faixas[i].carro_x, faixas[i].z_centro, 2.0f, 1.0f)) {
+                    mciSendString("play morte from 0", NULL, 0, NULL);
                     return 1; // Galinha Morreu!
                 }
             }
@@ -114,6 +117,10 @@ void move_sapo(int key) {
     }
 
     if (!bateu_arvore) {
+        if (sapo_x != futuro_x || sapo_z != futuro_z) {
+            mciSendString("play pulo from 0", NULL, 0, NULL);
+        }
+        
         sapo_x = futuro_x;
         sapo_z = futuro_z;
         
