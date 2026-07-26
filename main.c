@@ -74,45 +74,32 @@ void desenha_chao() {
     
     glEnable(GL_TEXTURE_2D);
 
-    // GRAMA - Fundo (Z negativo inf)
-    glBindTexture(GL_TEXTURE_2D, tex_grama);
-    glBegin(GL_QUADS);
-        glTexCoord2f(0.0f, 0.0f); glVertex3f(-500.0f, 0.0f, -500.0f);
-        glTexCoord2f(0.0f, 160.0f); glVertex3f(-500.0f, 0.0f, -9.0f);
-        glTexCoord2f(160.0f, 160.0f); glVertex3f( 500.0f, 0.0f, -9.0f);
-        glTexCoord2f(160.0f, 0.0f); glVertex3f( 500.0f, 0.0f, -500.0f);
-    glEnd();
-
-    // Faixas Intercaladas de Asfalto e Grama (Z=-9 ate Z=5)
-    for(int z = -9; z < 5; z += 4) {
-        // Faixa de Asfalto (z ate z+2)
-        glBindTexture(GL_TEXTURE_2D, tex_asfalto);
+    // Desenha as faixas dinâmicas da esteira (Buffer circular)
+    for (int i = 0; i < MAX_FAIXAS; i++) {
+        if (!faixas[i].ativa) continue;
+        
+        float zc = faixas[i].z_centro;
+        float z1 = zc - 1.0f; // Fundo da faixa
+        float z2 = zc + 1.0f; // Frente da faixa
+        
+        if (faixas[i].tipo == 0) glBindTexture(GL_TEXTURE_2D, tex_grama);
+        else glBindTexture(GL_TEXTURE_2D, tex_asfalto);
+        
         glBegin(GL_QUADS);
-            glTexCoord2f(0.0f, 0.0f); glVertex3f(-500.0f, 0.0f, (float)z);
-            glTexCoord2f(0.0f, 1.0f); glVertex3f(-500.0f, 0.0f, (float)(z+2));
-            glTexCoord2f(160.0f, 1.0f); glVertex3f( 500.0f, 0.0f, (float)(z+2));
-            glTexCoord2f(160.0f, 0.0f); glVertex3f( 500.0f, 0.0f, (float)z);
+            glTexCoord2f(0.0f, 0.0f); glVertex3f(-500.0f, 0.0f, z1);
+            glTexCoord2f(0.0f, 1.0f); glVertex3f(-500.0f, 0.0f, z2);
+            glTexCoord2f(160.0f, 1.0f); glVertex3f( 500.0f, 0.0f, z2);
+            glTexCoord2f(160.0f, 0.0f); glVertex3f( 500.0f, 0.0f, z1);
         glEnd();
-
-        // Faixa de Grama (z+2 ate z+4), exceto se ja acabou
-        if (z + 2 < 5) {
-            glBindTexture(GL_TEXTURE_2D, tex_grama);
-            glBegin(GL_QUADS);
-                glTexCoord2f(0.0f, 0.0f); glVertex3f(-500.0f, 0.0f, (float)(z+2));
-                glTexCoord2f(0.0f, 1.0f); glVertex3f(-500.0f, 0.0f, (float)(z+4));
-                glTexCoord2f(160.0f, 1.0f); glVertex3f( 500.0f, 0.0f, (float)(z+4));
-                glTexCoord2f(160.0f, 0.0f); glVertex3f( 500.0f, 0.0f, (float)(z+2));
-            glEnd();
-        }
     }
-
-    // GRAMA - Frente (Z positivo inf, onde galinha nasce)
+    
+    // Chao gramado pra trás de onde o sapo nasce
     glBindTexture(GL_TEXTURE_2D, tex_grama);
     glBegin(GL_QUADS);
-        glTexCoord2f(0.0f, 0.0f); glVertex3f(-500.0f, 0.0f, 5.0f);
+        glTexCoord2f(0.0f, 0.0f); glVertex3f(-500.0f, 0.0f, 11.0f);
         glTexCoord2f(0.0f, 160.0f); glVertex3f(-500.0f, 0.0f, 500.0f);
         glTexCoord2f(160.0f, 160.0f); glVertex3f( 500.0f, 0.0f, 500.0f);
-        glTexCoord2f(160.0f, 0.0f); glVertex3f( 500.0f, 0.0f, 5.0f);
+        glTexCoord2f(160.0f, 0.0f); glVertex3f( 500.0f, 0.0f, 11.0f);
     glEnd();
     
     glDisable(GL_TEXTURE_2D);
@@ -127,25 +114,33 @@ void desenha_elementos(void) {
         desenha_galinha();
     glPopMatrix();
 
-    // 2. Desenha Carros
-    for (int i = 0; i < NUM_CARROS; i++) {
-        glPushMatrix();
-            glTranslatef(carros[i].x, 0.5f, carros[i].z);
-            if(carros[i].vel < 0) {
-                glRotatef(180.0f, 0.0f, 1.0f, 0.0f);
-            }
-            if (carros[i].tipo_cor == 0) materialCarroVermelho();
-            else materialCarroAzul();
+    // 2. Desenha Elementos do Buffer Circular
+    for (int i = 0; i < MAX_FAIXAS; i++) {
+        if (!faixas[i].ativa) continue;
+        
+        if (faixas[i].tipo == 1) { // Asfalto = Carro
+            glPushMatrix();
+                glTranslatef(faixas[i].carro_x, 0.5f, faixas[i].z_centro);
+                if(faixas[i].carro_vel < 0) {
+                    glRotatef(180.0f, 0.0f, 1.0f, 0.0f);
+                }
+                if (faixas[i].carro_tipo_cor == 0) materialCarroVermelho();
+                else materialCarroAzul();
+                
+                desenha_carro();
+            glPopMatrix();
+        } else { // Grama = Arvores
+            glPushMatrix();
+                glTranslatef(faixas[i].arvore_x[0], 0.0f, faixas[i].z_centro);
+                desenha_arvore();
+            glPopMatrix();
             
-            desenha_carro();
-        glPopMatrix();
+            glPushMatrix();
+                glTranslatef(faixas[i].arvore_x[1], 0.0f, faixas[i].z_centro);
+                desenha_arvore();
+            glPopMatrix();
+        }
     }
-
-    // 3. Desenha Arvores
-    glPushMatrix(); glTranslatef(-6.0f, 0.0f,  2.0f); desenha_arvore(); glPopMatrix();
-    glPushMatrix(); glTranslatef( 5.0f, 0.0f, -2.0f); desenha_arvore(); glPopMatrix();
-    glPushMatrix(); glTranslatef(-5.0f, 0.0f, -6.0f); desenha_arvore(); glPopMatrix();
-    glPushMatrix(); glTranslatef( 5.0f, 0.0f,  6.0f); desenha_arvore(); glPopMatrix();
 }
 
 
@@ -153,7 +148,8 @@ void display(void) {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     glLoadIdentity();
 
-    posiciona_camera();
+    // Camera agora recebe o alvo Z (segue a galinha)
+    posiciona_camera(sapo_z);
     aplica_luz();
     
     // Desenha o asfalto primeiro

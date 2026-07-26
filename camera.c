@@ -1,10 +1,8 @@
 #include "camera.h"
 #include <GL/glut.h>
 
-
 void configura_projecao(int w, int h) {
-  if (h == 0)
-    h = 1;
+  if (h == 0) h = 1;
   float aspect_ratio = (float)w / (float)h;
 
   glViewport(0, 0, w, h);
@@ -14,6 +12,9 @@ void configura_projecao(int w, int h) {
   glMatrixMode(GL_MODELVIEW);
 }
 
-void posiciona_camera(void) {
-  gluLookAt(10.0, 10.0, 10.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0);
+void posiciona_camera(float alvo_z) {
+  // A câmera mantém a mesma angulação isométrica, mas agora persegue o sapo no Z!
+  gluLookAt(10.0, 10.0, alvo_z + 10.0, 
+            0.0,  0.0,  alvo_z,        
+            0.0,  1.0,  0.0);
 }
