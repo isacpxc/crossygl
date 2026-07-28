@@ -77,7 +77,7 @@ void teclado_normal(unsigned char key, int x, int y) {
 
 void teclado_especial(int key, int x, int y) {
     if (estado_jogo != 1) return; // Só mexe a galinha se tiver jogando
-    move_sapo(key);
+    move_galinha(key);
     glutPostRedisplay();
 }
 
@@ -151,7 +151,7 @@ void desenha_chao() {
         glEnd();
     }
     
-    // Chao gramado pra trás de onde o sapo nasce
+    // Chao gramado pra trás de onde o galinha nasce
     glBindTexture(GL_TEXTURE_2D, tex_grama);
     glBegin(GL_QUADS);
         glTexCoord2f(0.0f, 0.0f); glVertex3f(-500.0f, 0.0f, 11.0f);
@@ -167,7 +167,7 @@ void desenha_chao() {
 void desenha_elementos(void) {
     // 1. Desenha Galinha
     glPushMatrix();
-        glTranslatef(sapo_x, 0.5f, sapo_z);
+        glTranslatef(galinha_x, 0.5f, galinha_z);
         glRotatef(180.0f, 0.0f, 1.0f, 0.0f); // Vira 180 graus (olhando pro -Z)
         desenha_galinha();
     glPopMatrix();
@@ -207,7 +207,7 @@ void display(void) {
     glLoadIdentity();
 
     // Camera agora recebe o alvo Z (segue a galinha)
-    posiciona_camera(sapo_z);
+    posiciona_camera(galinha_z);
     aplica_luz();
     
     // Desenha o asfalto primeiro

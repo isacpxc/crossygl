@@ -5,8 +5,8 @@
 #include <windows.h>
 #include <mmsystem.h>
 
-float sapo_x;
-float sapo_z;
+float galinha_x;
+float galinha_z;
 int pontuacao = 0;
 float max_z_alcancado = 10.0f;
 
@@ -48,8 +48,8 @@ static void gera_faixa(int index, float z_pos, int forca_seguro) {
 
 void init_fisica(void) {
     srand(time(NULL));
-    sapo_x = 0.0f;
-    sapo_z = start_z;
+    galinha_x = 0.0f;
+    galinha_z = start_z;
     num_faixas_geradas = 0;
     pontuacao = 0;
     max_z_alcancado = start_z;
@@ -72,8 +72,8 @@ int atualiza_fisica(void) {
     
     for (int i = 0; i < MAX_FAIXAS; i++) {
         if (faixas[i].ativa && faixas[i].tipo == 1) {
-            if (sapo_z <= faixas[i].z_centro + 1.0f && sapo_z >= faixas[i].z_centro - 1.0f) {
-                if (colisao_aabb(sapo_x, sapo_z, 0.8f, 0.8f, faixas[i].carro_x, faixas[i].z_centro, 2.0f, 1.0f)) {
+            if (galinha_z <= faixas[i].z_centro + 1.0f && galinha_z >= faixas[i].z_centro - 1.0f) {
+                if (colisao_aabb(galinha_x, galinha_z, 0.8f, 0.8f, faixas[i].carro_x, faixas[i].z_centro, 2.0f, 1.0f)) {
                     mciSendString("play morte from 0", NULL, 0, NULL);
                     return 1; // Galinha Morreu!
                 }
@@ -82,7 +82,7 @@ int atualiza_fisica(void) {
     }
     
     float z_ultima_faixa = start_z - ((num_faixas_geradas-1) * FAIXA_LARGURA);
-    float z_limite = sapo_z - (30 * FAIXA_LARGURA);
+    float z_limite = galinha_z - (30 * FAIXA_LARGURA);
     
     if (z_ultima_faixa > z_limite) {
         int slot = num_faixas_geradas % MAX_FAIXAS;
@@ -94,9 +94,9 @@ int atualiza_fisica(void) {
     return 0; // Tudo Certo
 }
 
-void move_sapo(int key) {
-    float futuro_x = sapo_x;
-    float futuro_z = sapo_z;
+void move_galinha(int key) {
+    float futuro_x = galinha_x;
+    float futuro_z = galinha_z;
 
     if (key == GLUT_KEY_UP) futuro_z -= 2.0f;
     if (key == GLUT_KEY_DOWN) futuro_z += 2.0f;
@@ -117,20 +117,20 @@ void move_sapo(int key) {
     }
 
     if (!bateu_arvore) {
-        if (sapo_x != futuro_x || sapo_z != futuro_z) {
+        if (galinha_x != futuro_x || galinha_z != futuro_z) {
             mciSendString("play pulo from 0", NULL, 0, NULL);
         }
         
-        sapo_x = futuro_x;
-        sapo_z = futuro_z;
+        galinha_x = futuro_x;
+        galinha_z = futuro_z;
         
-        if (sapo_z < max_z_alcancado) {
-            max_z_alcancado = sapo_z;
+        if (galinha_z < max_z_alcancado) {
+            max_z_alcancado = galinha_z;
             pontuacao = (int)((start_z - max_z_alcancado) / FAIXA_LARGURA);
         }
     }
     
-    if (sapo_x < -10.0f) sapo_x = -10.0f;
-    if (sapo_x > 10.0f) sapo_x = 10.0f;
-    if (sapo_z > start_z) sapo_z = start_z;
+    if (galinha_x < -10.0f) galinha_x = -10.0f;
+    if (galinha_x > 10.0f) galinha_x = 10.0f;
+    if (galinha_z > start_z) galinha_z = start_z;
 }

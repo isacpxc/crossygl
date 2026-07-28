@@ -18,13 +18,13 @@ typedef struct {
     float arvore_x[2];
 } Faixa;
 
-extern float sapo_x;
-extern float sapo_z;
+extern float galinha_x;
+extern float galinha_z;
 extern int pontuacao;
 extern Faixa faixas[MAX_FAIXAS];
 
 void init_fisica(void);
 int atualiza_fisica(void);
-void move_sapo(int key);
+void move_galinha(int key);
 
 #endif
