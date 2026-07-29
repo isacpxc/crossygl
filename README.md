@@ -29,17 +29,17 @@ Para que outras pessoas possam compilar e rodar o código-fonte, é necessário 
 3. **Assets:** As pastas/arquivos de textura (`.jpg`), áudio (`.wav`, `.mp3`) e modelos (`.obj`) que acompanham este repositório precisam estar no mesmo diretório de execução.
 
 ### Compilando via Terminal
-Nós deixamos um facilitador pronto! Basta dar um duplo-clique no script **`compilar.bat`** (localizado na pasta raiz) para compilar automaticamente o projeto e gerar o `teste.exe`. 
+Nós deixamos um facilitador pronto! Basta dar um duplo-clique no script **`compilar.bat`** (localizado na pasta raiz) para compilar automaticamente o projeto e gerar o `CrossyGL.exe`.
 
 Caso prefira compilar manualmente, abra o terminal na pasta do projeto e rode:
 
 ```bash
-gcc main.c camera.c iluminacao.c materiais.c modelos.c obj_loader.c texture_loader.c fisica.c sombra.c -o teste.exe -lopengl32 -lglu32 -lfreeglut -lm -lwinmm
+gcc main.c camera.c fisica.c iluminacao.c materiais.c modelos.c obj_loader.c sombra.c texture_loader.c -o CrossyGL.exe -lfreeglut -lopengl32 -lglu32 -lwinmm -lgdi32 -Wall -O2
 ```
 *(Nota: A tag `-lwinmm` é vitalícia para habilitar a execução da trilha sonora nativa do Windows).*
 
 ### Como Jogar
-1. Após compilar, execute o arquivo gerado: `teste.exe`
+1. Após compilar, execute o arquivo gerado: `CrossyGL.exe`
 2. Pressione **ENTER** na tela de título para iniciar.
 3. Use as **Setas do Teclado (⬆️⬇️⬅️➡️)** para mover a galinha.
 4. Sobreviva o máximo que puder, marcando a maior quantidade de Passos! Se for atropelado, pressione **ENTER** novamente para tentar bater seu próprio recorde.
