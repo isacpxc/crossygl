@@ -30,9 +30,9 @@ static void gera_faixa(int index, float z_pos, int forca_seguro) {
     faixas[index].z_centro = z_pos;
     
     if (forca_seguro) {
-        faixas[index].tipo = 0; // Grama
+        faixas[index].tipo = 0;
     } else {
-        faixas[index].tipo = rand() % 2; // 0 ou 1
+        faixas[index].tipo = rand() % 2;
     }
     
     if (faixas[index].tipo == 0) {
@@ -75,7 +75,7 @@ int atualiza_fisica(void) {
             if (galinha_z <= faixas[i].z_centro + 1.0f && galinha_z >= faixas[i].z_centro - 1.0f) {
                 if (colisao_aabb(galinha_x, galinha_z, 0.8f, 0.8f, faixas[i].carro_x, faixas[i].z_centro, 2.0f, 1.0f)) {
                     mciSendString("play morte from 0", NULL, 0, NULL);
-                    return 1; // Galinha Morreu!
+                    return 1;
                 }
             }
         }
@@ -91,7 +91,7 @@ int atualiza_fisica(void) {
         num_faixas_geradas++;
     }
     
-    return 0; // Tudo Certo
+    return 0;
 }
 
 void move_galinha(int key) {

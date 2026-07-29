@@ -14,25 +14,23 @@ static void desenhaRoda(void){
     glPopMatrix();
 }
 
-    /*===============
-        GALINHA QUADRICULADA
-    ===============*/
+
 void desenha_galinha(void){
-    // Corpo
+
     materialGalinha();
     glPushMatrix();
         glScalef(0.6f, 0.6f, 0.7f);
         glutSolidCube(1.0f);
     glPopMatrix();
 
-    // Cabeca
+
     glPushMatrix();
         glTranslatef(0.0f, 0.5f, 0.3f);
         glScalef(0.3f, 0.4f, 0.3f);
         glutSolidCube(1.0f);
     glPopMatrix();
 
-    // Bico
+
     materialBico();
     glPushMatrix();
         glTranslatef(0.0f, 0.5f, 0.5f);
@@ -40,7 +38,7 @@ void desenha_galinha(void){
         glutSolidCube(1.0f);
     glPopMatrix();
 
-    // Crista
+
     materialCrista();
     glPushMatrix();
         glTranslatef(0.0f, 0.75f, 0.3f);
@@ -48,7 +46,7 @@ void desenha_galinha(void){
         glutSolidCube(1.0f);
     glPopMatrix();
 
-    // Olhos
+
     materialPreto();
     glPushMatrix();
         glTranslatef(-0.16f, 0.55f, 0.35f);
@@ -62,7 +60,7 @@ void desenha_galinha(void){
         glutSolidCube(1.0f);
     glPopMatrix();
     
-    // Asas
+
     materialGalinha();
     glPushMatrix();
         glTranslatef(-0.35f, 0.1f, 0.0f);
@@ -78,11 +76,9 @@ void desenha_galinha(void){
 }
 
 
-/* ===================
-        CARRO
-   ===================*/
+
 void desenha_carro(void){
-    // chassi
+
     glPushMatrix();
 
         glScalef(2.0f,0.5f,1.0f);
@@ -90,7 +86,7 @@ void desenha_carro(void){
 
     glPopMatrix();
 
-    //cabine
+
     glPushMatrix();
 
         glTranslatef(0.0f,0.45f,0.0f);
@@ -99,7 +95,7 @@ void desenha_carro(void){
 
     glPopMatrix();
 
-    //roda dianteira esquerda
+
     materialPneu();
 
     glPushMatrix();
@@ -109,7 +105,7 @@ void desenha_carro(void){
 
     glPopMatrix();
 
-    //roda dianteira direita
+
     materialPneu();
 
     glPushMatrix();
@@ -119,7 +115,7 @@ void desenha_carro(void){
 
     glPopMatrix();
 
-    //roda traseira esquerda
+
     materialPneu();
 
     glPushMatrix();
@@ -129,7 +125,7 @@ void desenha_carro(void){
 
     glPopMatrix();
 
-    //roda traseira direita
+
     materialPneu();
 
     glPushMatrix();
@@ -140,12 +136,10 @@ void desenha_carro(void){
     glPopMatrix();
 }
 
-/* ===================
-        ARVORE
-   ===================*/
+
 void desenha_arvore(void){
 
-    //tronco
+
     glPushMatrix();
 
         materialTronco();
@@ -156,7 +150,7 @@ void desenha_arvore(void){
 
     glPopMatrix();
 
-    //copa
+
     glPushMatrix();
 
         materialFolhas();

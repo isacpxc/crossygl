@@ -14,4 +14,4 @@ void materialFolhas(void);
 void materialPreto(void);
 void materialOlho(void);
 
-#endif // MATERIAIS_H_INCLUDED
+#endif

@@ -6,15 +6,15 @@
 
 typedef struct {
     int ativa;
-    int tipo; // 0 = Grama, 1 = Asfalto
+    int tipo;
     float z_centro;
     
-    // Para asfalto:
+
     float carro_x;
     float carro_vel;
     int carro_tipo_cor;
     
-    // Para grama:
+
     float arvore_x[2];
 } Faixa;
 

@@ -1,15 +1,6 @@
 #include <GL/glut.h>
 #include "materiais.h"
 
-/*
-    MATERIAL DA LATARIA
-    Objetivo:
-    Simular uma superfície metálica brilhante.
-    Características:
-    - Cor vermelha.
-    - Reflexão especular alta.
-    - Alto brilho (shininess).
-*/
 
 void materialLataria(void){
 
@@ -43,14 +34,6 @@ void materialCarroAzul(void){
     glMaterialf(GL_FRONT, GL_SHININESS, 80.0f);
 }
 
-/*
-    MATERIAL DO PNEU
-    Objetivo:
-    Simular borracha fosca.
-    Características:
-    - Pouca reflexão.
-    - Sem brilho especular perceptível.
-*/
 
 void materialPneu(void){
     GLfloat difusa[] ={0.15f, 0.15f, 0.15f, 1.0f};
@@ -66,12 +49,7 @@ void materialPneu(void){
     glMaterialf(GL_FRONT, GL_SHININESS, 0.0f);
 }
 
-/*
-    MATERIAIS DA GALINHA
-    Objetivo:
-    Dar aparência branca fosca para o corpo,
-    laranja para o bico e vermelho para a crista.
-*/
+
 void materialGalinha(void){
     GLfloat difusa[] ={1.0f, 1.0f, 1.0f, 1.0f};
     GLfloat especular[] ={0.0f, 0.0f, 0.0f, 1.0f};
@@ -105,14 +83,6 @@ void materialCrista(void){
     glMaterialf(GL_FRONT, GL_SHININESS, 0.0f);
 }
 
-/*
-    MATERIAL DO ASFALTO
-    Objetivo:
-    Simular uma superfície escura e fosca.
-    Características:
-    - Cinza escuro.
-    - Praticamente sem reflexo.
-*/
 
 void materialAsfalto(void){
     GLfloat difusa[] ={0.25f, 0.25f, 0.25f, 1.0f};

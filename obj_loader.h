@@ -6,7 +6,7 @@ typedef struct {
 } Vertice;
 
 typedef struct {
-    // Índices dos vértices que compõem a face (triângulo)
+
     int v1, v2, v3;
 } Face;
 
@@ -17,10 +17,10 @@ typedef struct {
     int num_faces;
 } ModeloOBJ;
 
-// Função para abrir o arquivo .obj e carregar os dados
+
 ModeloOBJ* carrega_obj(const char* caminho_arquivo);
 
-// Libera a memória alocada para o modelo
+
 void libera_obj(ModeloOBJ* modelo);
 
-#endif // OBJ_LOADER_H_INCLUDED
+#endif

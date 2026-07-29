@@ -4,4 +4,4 @@
 void configura_projecao(int w, int h);
 void posiciona_camera(float alvo_z);
 
-#endif // CAMERA_H_INCLUDED
+#endif

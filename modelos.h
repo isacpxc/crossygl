@@ -7,4 +7,4 @@ void desenha_carro(void);
 
 void desenha_arvore(void);
 
-#endif // MODELOS_H_INCLUDED
+#endif

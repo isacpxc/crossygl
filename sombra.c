@@ -1,7 +1,7 @@
 #include "sombra.h"
 
 void cria_matriz_sombra(float plano_chao[4], float pos_luz[4], float matriz_sombra[16]) {
-    // Calcula o produto escalar (dot product) entre o plano e a pos_luz
+
     float dot = plano_chao[0]*pos_luz[0] + 
                 plano_chao[1]*pos_luz[1] + 
                 plano_chao[2]*pos_luz[2] + 

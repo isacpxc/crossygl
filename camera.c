@@ -13,7 +13,7 @@ void configura_projecao(int w, int h) {
 }
 
 void posiciona_camera(float alvo_z) {
-  // A câmera mantém a mesma angulação isométrica, mas agora persegue o galinha no Z!
+
   gluLookAt(10.0, 10.0, alvo_z + 10.0, 
             0.0,  0.0,  alvo_z,        
             0.0,  1.0,  0.0);
